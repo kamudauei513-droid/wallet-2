@@ -10,7 +10,7 @@
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue",sans-serif}
 button,input,textarea,select{font:inherit}button{cursor:pointer}
 .app{max-width:520px;min-height:100dvh;margin:auto;padding:env(safe-area-inset-top) 18px calc(24px + env(safe-area-inset-bottom));}
-.top{display:flex;align-items:center;justify-content:space-between;padding:14px 2px 18px}
+.top{display:flex;align-items:center;justify-content:space-between;padding:10px 2px 18px}
 h1{font-size:32px;letter-spacing:-1.1px;margin:0;font-weight:750}.top-actions{display:flex;gap:10px}
 .circle{width:38px;height:38px;border:0;border-radius:50%;background:#e5e5eb;color:#24242a;font-size:21px;display:grid;place-items:center}
 .sub{font-size:14px;color:var(--muted);margin:0 2px 16px}
@@ -35,12 +35,12 @@ h1{font-size:32px;letter-spacing:-1.1px;margin:0;font-weight:750}.top-actions{di
 .detail-info{padding:20px 3px}.detail-info h2{font-size:23px;margin:0 0 5px}.detail-info p{color:var(--muted);margin:0}
 .pills{display:flex;gap:9px;margin:15px 0}.pill{border:0;border-radius:20px;padding:9px 16px;background:#e5e5eb;color:#333;font-weight:600}.pill.active{background:#202126;color:#fff}
 .actions{display:flex;gap:10px;margin-top:18px}.actions button{flex:1;border:0;border-radius:13px;padding:14px;background:#fff;color:var(--blue);font-weight:650}
-.sheet{position:fixed;inset:0;background:#0006;z-index:10;display:none;align-items:flex-end}.sheet.show{display:flex}.panel{background:#f7f7fa;width:100%;max-width:520px;margin:auto auto 0;border-radius:23px 23px 0 0;padding:12px 20px calc(24px + env(safe-area-inset-bottom));max-height:92dvh;overflow:auto}
+.sheet{position:fixed;inset:0;background:#0006;z-index:10;display:none;align-items:flex-end}.sheet.show{display:flex}.panel{background:#1c1c1e;width:100%;max-width:520px;margin:auto auto 0;border-radius:23px 23px 0 0;padding:12px 20px calc(24px + env(safe-area-inset-bottom));max-height:92dvh;overflow:auto}
 .grabber{width:38px;height:5px;background:#c7c7ce;border-radius:5px;margin:0 auto 16px}.panel h2{margin:0 0 18px;font-size:23px}
 .field{margin:13px 0}.field label{display:block;font-size:13px;font-weight:650;color:#555;margin-bottom:7px}.field input,.field textarea,.field select{width:100%;border:1px solid #dddde4;border-radius:11px;background:#fff;padding:12px;color:#17171b}.field textarea{min-height:72px;resize:vertical}
 .upload{border:1.5px dashed #bfc1ca;border-radius:13px;background:#fff;padding:15px;text-align:center;color:var(--blue);font-weight:650}
 .preview{width:100%;aspect-ratio:1536/969;object-fit:cover;border-radius:13px;background:#ddd;display:none;margin-top:10px}
-.primary{width:100%;border:0;border-radius:13px;background:var(--blue);color:#fff;padding:15px;font-weight:700;margin-top:12px}.secondary{width:100%;border:0;background:transparent;color:var(--blue);padding:13px}
+.primary{width:100%;border:0;border-radius:100px;background:var(--blue);color:#fff;padding:15px;font-weight:700;margin-top:12px}.secondary{width:100%;border:0;background:transparent;color:var(--blue);padding:13px}
 .note{font-size:12px;line-height:1.4;color:var(--muted)}
 .lock{position:fixed;inset:0;background:var(--bg);z-index:20;display:flex;align-items:center;justify-content:center;padding:24px}.lockbox{width:100%;max-width:340px;text-align:center}.lockbox h1{margin-bottom:8px}.lockbox input{text-align:center;font-size:24px;letter-spacing:8px;width:100%;padding:14px;border:1px solid #ddd;border-radius:12px;background:#fff;margin:20px 0}
 .toast{position:fixed;bottom:30px;left:50%;transform:translateX(-50%);background:#25252a;color:white;padding:11px 16px;border-radius:30px;font-size:13px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:30}.toast.show{opacity:1}
@@ -51,7 +51,6 @@ h1{font-size:32px;letter-spacing:-1.1px;margin:0;font-weight:750}.top-actions{di
 <main class="app" id="home">
  <header class="top"><h1>Wallet</h1><div class="top-actions"><button class="circle" id="lockBtn" aria-label="Lock">⌑</button><button class="circle" id="addBtn" aria-label="Add card">＋</button></div></header>
  <p class="sub" id="countLabel">Your cards, all in one place.</p>
- <div class="section-title">My Cards</div>
  <section class="stack" id="stack"></section>
  <button class="addwide" id="addWide">＋ &nbsp; Add a Card</button>
 </main>
@@ -70,8 +69,8 @@ h1{font-size:32px;letter-spacing:-1.1px;margin:0;font-weight:750}.top-actions{di
  <div class="field"><label>Back image (optional)</label><label class="upload" for="backFile">Choose back image</label><input id="backFile" type="file" accept="image/*" hidden><img class="preview" id="backPreview"></div>
  <div class="field"><label>Back details (optional)</label><textarea id="backText" maxlength="220" placeholder="Membership number, notes, or any details..."></textarea></div>
  <div class="field"><label>Barcode / QR value (optional)</label><input id="codeValue" maxlength="100" placeholder="Enter a value to display as a barcode"></div>
- <p class="note">Images are center-cropped to the 1536 × 969 card ratio. This is a visual simulation; it does not make payments or create valid tickets.</p>
- <button class="primary" id="saveBtn">Add to Wallet</button><button class="secondary" id="cancelBtn">Cancel</button>
+ <p class="note">Card-related information, location, and information about device settings and use patterns may be sent to Apple and may be used together with account information to provide assessments to your card issuer or payment network to set up Apple Pay and prevent transaction fraud.</p>
+ <button class="primary" id="saveBtn">Continue</button><button class="secondary" id="cancelBtn">Cancel</button>
 </div></div>
 <div class="lock" id="lockScreen" style="display:none"><div class="lockbox"><h1>Wallet</h1><p class="sub">Set a private app PIN</p><p class="note" id="lockHint">Create a PIN to protect this wallet on this device.</p><input id="pinInput" inputmode="numeric" type="password" maxlength="6" placeholder="••••"><button class="primary" id="pinSubmit">Continue</button><p class="note">This is an app-level PIN, not iPhone Face ID or device-grade security.</p></div></div>
 <div class="toast" id="toast"></div>
@@ -89,7 +88,7 @@ async function cropFile(file){return new Promise((resolve,reject)=>{const img=ne
 function render(){cards=cards||[];$('countLabel').textContent=cards.length?`${cards.length} ${cards.length===1?'card':'cards'} in your Wallet.`:'Your cards, all in one place.';$('stack').innerHTML=cards.length?cards.map(c=>`<button class="card" data-id="${c.id}">${c.front?`<img src="${c.front}" alt="">`:''}${c.frontMode==='overlay'||!c.front?`<div class="overlay"><span class="brand">${escapeHTML(c.type)}</span><span class="cardname">${escapeHTML(c.name)}</span><span class="holder">${escapeHTML(c.holder||'')}</span></div>`:''}</button>`).join(''):`<div class="empty"><div style="font-size:34px">▱</div><strong>No Cards Yet</strong>Add a card image to start building your Wallet.</div>`;$('stack').querySelectorAll('.card').forEach(b=>b.onclick=()=>openDetail(b.dataset.id))}
 function openDetail(id){current=cards.find(c=>c.id===id);if(!current)return;showingBack=false;updateDetail();$('detail').classList.add('show')}
 function updateDetail(){const c=current;$('detailName').textContent=c.name;$('detailType').textContent=c.type;$('frontTab').classList.toggle('active',!showingBack);$('backTab').classList.toggle('active',showingBack);if(showingBack){$('detailFace').innerHTML=c.back?`<div class="bigcard"><img src="${c.back}" alt="Card back">${c.backText||c.codeValue?`<div class="big-overlay"><span class="small">${escapeHTML(c.backText||'')}</span><span class="small">${escapeHTML(c.codeValue||'')}</span></div>`:''}</div>`:`<div class="backcard"><div class="mag"></div><div>${escapeHTML(c.backText||'')}</div>${c.codeValue?`<div class="barcode">${Array.from({length:48},(_,i)=>`<i style="opacity:${(i*7%5+2)/6}"></i>`).join('')}</div><small>${escapeHTML(c.codeValue)}</small>`:''}</div>`}else{$('detailFace').innerHTML=`<div class="bigcard">${c.front?`<img src="${c.front}">`:''}${c.frontMode==='overlay'||!c.front?`<div class="big-overlay"><span class="small">${escapeHTML(c.type)}</span><span class="name">${escapeHTML(c.name)}</span><span class="small">${escapeHTML(c.holder||'')}</span></div>`:''}</div>`}$('flipBtn').textContent=showingBack?'Show Front':'Show Back'}
-function showForm(c=null){editing=c?.id||null;frontData=c?.front||null;backData=c?.back||null;$('formTitle').textContent=c?'Edit Card':'Add Card';$('cardName').value=c?.name||'';$('cardType').value=c?.type||'Bank card (simulated)';$('frontMode').value=c?.frontMode||'image';$('holder').value=c?.holder||'';$('backText').value=c?.backText||'';$('codeValue').value=c?.codeValue||'';for(const [id,data] of [['frontPreview',frontData],['backPreview',backData]]){$(id).src=data||'';$(id).style.display=data?'block':'none'}$('saveBtn').textContent=c?'Save Changes':'Add to Wallet';$('sheet').classList.add('show')}
+function showForm(c=null){editing=c?.id||null;frontData=c?.front||null;backData=c?.back||null;$('formTitle').textContent=c?'Edit Card':'Add Card';$('cardName').value=c?.name||'';$('cardType').value=c?.type||'Bank card (simulated)';$('frontMode').value=c?.frontMode||'image';$('holder').value=c?.holder||'';$('backText').value=c?.backText||'';$('codeValue').value=c?.codeValue||'';for(const [id,data] of [['frontPreview',frontData],['backPreview',backData]]){$(id).src=data||'';$(id).style.display=data?'block':'none'}$('saveBtn').textContent=c?'Save Changes':'Continue';$('sheet').classList.add('show')}
 function closeForm(){$('sheet').classList.remove('show')}
 $('frontFile').onchange=async e=>{if(e.target.files[0]){frontData=await cropFile(e.target.files[0]);$('frontPreview').src=frontData;$('frontPreview').style.display='block'}};
 $('backFile').onchange=async e=>{if(e.target.files[0]){backData=await cropFile(e.target.files[0]);$('backPreview').src=backData;$('backPreview').style.display='block'}};
